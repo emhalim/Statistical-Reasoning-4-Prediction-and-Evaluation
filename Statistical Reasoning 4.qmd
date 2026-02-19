@@ -1,0 +1,58 @@
+---
+title: "Statistical Reasoning 4"
+format: html
+---
+
+```{r}
+
+library(brms) # for statistics
+library(tidyverse) # for data wrangling
+library(lterdatasampler)
+
+pie_crab <- lterdatasampler::pie_crab
+
+colnames(pie_crab)
+
+
+```
+
+# 1.1 Create hypotheses for how each variable may affect crab size
+
+## Q1.1a How might mean annual water temperature affect crab size?
+
+The colder the mean annual water temperature, there would be a negative correlation with crab carapace size. This is likely due to physiological response, the crabs with the larger carapaces would have the smaller surface area to volume ratio that could withstand the colder temperatures.
+
+## Q1.2b How might mean annual air temperature affect crab size?
+
+The colder the mean annual air temperatre would have a negative correlation with crab correlation size but not a strong affect. It would likely have to due with surface area to volume ratio in withstanding cold temperatures.
+
+## Q1.1c How might the sd (variability) of water temperature affect crab size?
+
+A higher variability of water temperature would be having a stabilizing effect on crab carapace size. This is because any extreme wouldn't be able to handle the other side of the spectrum as well as a one size fits all type crab size.
+
+## Q1.1d How might the sd (variability) of air temperature affect crab size?
+
+A higher variability of air temperature would likely have a stabilizing effect on crab carapace size but not a large effect. This is likely due to the lower heat capacity of air is likely not causing as much thermal stress in crabs. 
+# 1.2 Run, assess, and interpret three multiple regressions with latitude and mean temperatures
+
+```{r}
+# latitude and water model
+m.crab.lat.water <- 
+  brm(data = pie_crab, # Give the model the pie_crab data
+      # Choose a gaussian (normal) distribution
+      family = gaussian,
+      # Specify the model here. 
+      size ~ latitude + water_temp,
+      # Here's where you specify parameters for executing the Markov chains
+      # We're using similar to the defaults, except we set cores to 4 so the analysis runs faster than the default of 1
+      iter = 2000, warmup = 1000, chains = 4, cores = 4,
+      # Setting the "seed" determines which random numbers will get sampled.
+      # In this case, it makes the randomness of the Markov chain runs reproducible 
+      # (so that both of us get the exact same results when running the model)
+      seed = 4,
+      # Save the fitted model object as output - helpful for reloading in the output later
+      file = "output/m.crab.lat.water")
+
+
+```
+
